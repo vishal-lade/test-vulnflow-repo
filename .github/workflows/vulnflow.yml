@@ -20,7 +20,7 @@ on:
       vulnflow_ref:
         description: VulnFlow branch, tag, SHA, or supported GHCR image reference. Blank or latest uses the default branch.
         required: false
-        default: ''
+        default: 'feat/phase4-hardening'
         type: string
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
       - name: Prepare the VulnFlow CLI
         uses: ./.github/actions/setup-vulnflow
         with:
-          source-ref: ${{ inputs.vulnflow_ref }}
+          source-ref: ${{ inputs.vulnflow_ref || 'feat/phase4-hardening' }}
           source-token: ${{ secrets.VULNFLOW_SOURCE_TOKEN || github.token }}
           prepare-sandbox: ${{ env.VULNFLOW_MODE != 'report' }}
           npm-cache-specs: ${{ vars.VULNFLOW_NPM_CACHE_SPECS }}
@@ -62,6 +62,14 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
           VULNFLOW_REPOSITORY: ${{ github.repository }}
           VULNFLOW_ORG_SLUG: ${{ secrets.VULNFLOW_ORG_SLUG || github.repository_owner }}
+          VULNFLOW_APPROVER_GROUPS: ${{ vars.VULNFLOW_APPROVER_GROUPS || 'security' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL || 'VulnFlow Security <onboarding@resend.dev>' }}
+          VULNFLOW_NOTIFY_EMAILS: ${{ secrets.VULNFLOW_NOTIFY_EMAILS }}
+          VULNFLOW_NOTIFY_GROUP_EMAILS: ${{ secrets.VULNFLOW_NOTIFY_GROUP_EMAILS }}
+          VULNFLOW_NOTIFY_CHANNELS: ${{ vars.VULNFLOW_NOTIFY_CHANNELS || 'email' }}
+          VULNFLOW_UI_BASE_URL: ${{ vars.VULNFLOW_UI_BASE_URL || secrets.VULNFLOW_UI_BASE_URL }}
+          VULNFLOW_APPROVAL_SIGNING_SECRET: ${{ secrets.VULNFLOW_APPROVAL_SIGNING_SECRET }}
         run: |
           mkdir -p "$VULNFLOW_REPORTS_DIR" "$VULNFLOW_AUDIT_DIR"
           flags=()
