@@ -20,7 +20,7 @@ on:
       vulnflow_ref:
         description: VulnFlow branch, tag, SHA, or supported GHCR image reference. Blank or latest uses the default branch.
         required: false
-        default: 'feat/phase4-hardening'
+        default: 'main'
         type: string
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
       - name: Prepare the VulnFlow CLI
         uses: ./.github/actions/setup-vulnflow
         with:
-          source-ref: ${{ inputs.vulnflow_ref || 'feat/phase4-hardening' }}
+          source-ref: ${{ inputs.vulnflow_ref || 'main' }}
           source-token: ${{ secrets.VULNFLOW_SOURCE_TOKEN || github.token }}
           prepare-sandbox: ${{ env.VULNFLOW_MODE != 'report' }}
           npm-cache-specs: ${{ vars.VULNFLOW_NPM_CACHE_SPECS }}
@@ -60,6 +60,7 @@ jobs:
           LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY || secrets.SUPABASE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          VULNFLOW_SUPABASE_TIMEOUT_SECONDS: ${{ secrets.VULNFLOW_SUPABASE_TIMEOUT_SECONDS || '120' }}
           VULNFLOW_REPOSITORY: ${{ github.repository }}
           VULNFLOW_ORG_SLUG: ${{ secrets.VULNFLOW_ORG_SLUG || github.repository_owner }}
           VULNFLOW_APPROVER_GROUPS: ${{ vars.VULNFLOW_APPROVER_GROUPS || 'security' }}
