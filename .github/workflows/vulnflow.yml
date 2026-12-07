@@ -34,6 +34,7 @@ jobs:
     env:
       VULNFLOW_MODE: ${{ inputs.mode || 'report' }}
       VULNFLOW_BUILD_SANDBOX_IMAGE: ${{ vars.VULNFLOW_BUILD_SANDBOX_IMAGE || 'vulnflow-npm-sandbox:ci' }}
+      VULNFLOW_SANDBOX_ALLOW_ONLINE_NPM_INSTALL: ${{ vars.VULNFLOW_SANDBOX_ALLOW_ONLINE_NPM_INSTALL || 'true' }}
       VULNFLOW_REPORTS_DIR: ${{ github.workspace }}/.vulnflow/reports
       VULNFLOW_AUDIT_DIR: ${{ github.workspace }}/.vulnflow/audit
     steps:
