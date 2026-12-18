@@ -16,11 +16,11 @@ on:
       no_llm:
         description: Use the deterministic planner
         type: boolean
-        default: true
+        default: false
       vulnflow_ref:
         description: VulnFlow branch, tag, SHA, or supported GHCR image reference. Blank or latest uses the default branch.
         required: false
-        default: 'main'
+        default: 'feat/ragas-eval-and-fixer-context'
         type: string
 
 permissions:
