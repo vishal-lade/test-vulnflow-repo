@@ -24,7 +24,7 @@ on:
       vulnflow_ref:
         description: VulnFlow branch, tag, SHA, or supported GHCR image reference. Blank or latest uses the default branch.
         required: false
-        default: ''
+        default: 'feat/sast-and-codemod-phase1-2'
         type: string
 
 permissions:
@@ -49,7 +49,7 @@ jobs:
       - name: Prepare the VulnFlow CLI
         uses: ./.github/actions/setup-vulnflow
         with:
-          source-ref: ${{ inputs.vulnflow_ref }}
+          source-ref: ${{ inputs.vulnflow_ref || 'feat/sast-and-codemod-phase1-2' }}
           source-token: ${{ secrets.VULNFLOW_SOURCE_TOKEN || github.token }}
           prepare-sandbox: ${{ inputs.action == 'approve' && inputs.resume }}
           npm-cache-specs: ${{ vars.VULNFLOW_NPM_CACHE_SPECS }}

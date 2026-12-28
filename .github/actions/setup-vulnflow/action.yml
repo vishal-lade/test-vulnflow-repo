@@ -65,7 +65,7 @@ runs:
       run: |
         source_sha=$(git -C "$GITHUB_WORKSPACE/.vulnflow-engine" rev-parse HEAD)
         printf 'VulnFlow revision: `%s`\n\n' "$source_sha" >> "$GITHUB_STEP_SUMMARY"
-        python -m pip install "$GITHUB_WORKSPACE/.vulnflow-engine"
+        python -m pip install "$GITHUB_WORKSPACE/.vulnflow-engine" ruff
 
     - name: Install Trivy
       shell: bash
