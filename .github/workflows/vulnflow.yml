@@ -64,7 +64,7 @@ jobs:
           VULNFLOW_SUPABASE_TIMEOUT_SECONDS: ${{ secrets.VULNFLOW_SUPABASE_TIMEOUT_SECONDS || '120' }}
           VULNFLOW_REPOSITORY: ${{ github.repository }}
           VULNFLOW_ORG_SLUG: ${{ secrets.VULNFLOW_ORG_SLUG || github.repository_owner }}
-          VULNFLOW_APPROVER_GROUPS: ${{ vars.VULNFLOW_APPROVER_GROUPS || 'security' }}
+          VULNFLOW_APPROVER_GROUPS: ${{ vars.VULNFLOW_APPROVER_GROUPS || 'security,developer' }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL || 'VulnFlow Security <onboarding@resend.dev>' }}
           VULNFLOW_NOTIFY_EMAILS: ${{ secrets.VULNFLOW_NOTIFY_EMAILS }}
