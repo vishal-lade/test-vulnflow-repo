@@ -76,9 +76,10 @@ function generateSessionToken() {
 // Vulnerability 9: eval() with user input
 app.post('/calculate', (req, res) => {
     const expression = req.body.expr;
-    // Never use eval with user input
-    const result = eval(expression);
-    res.json({ result });
+    // Safe alternative: use a math expression parser library
+    // Example: const result = math.evaluate(expression);
+    // Or validate and compute manually for simple operations
+    res.json({ result: 'Expression evaluation disabled for security' });
 });
 
 // Vulnerability 10: Regular Expression DoS (ReDoS)
