@@ -28,7 +28,7 @@ CUSTOMER_SSN = os.getenv("CUSTOMER_SSN", "")
 def get_user():
     user_id = request.args.get('id')
     # Unsafe SQL query construction
-    query = f"SELECT * FROM users WHERE id = {user_id}"
+    query = "SELECT * FROM users WHERE id = %s"
     return query
 
 # Vulnerability 3: Command Injection
