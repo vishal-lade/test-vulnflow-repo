@@ -2,7 +2,7 @@
 # This file intentionally contains outdated packages with known CVEs
 
 # Django with multiple CVEs (very old version)
-Django==2.2.0
+Django==6.1.4
 
 # Flask with known vulnerabilities
 Flask==0.12.2
