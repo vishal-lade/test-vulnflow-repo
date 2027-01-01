@@ -14,7 +14,7 @@ requests==2.33.0
 PyYAML==5.1
 
 # Jinja2 with XSS vulnerabilities
-Jinja2==2.10
+Jinja2==3.1.6
 
 # Pillow with multiple image processing vulnerabilities
 Pillow==6.0.0
